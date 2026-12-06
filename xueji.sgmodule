@@ -1,0 +1,10 @@
+#!name=学籍重写
+#!desc=学信网学籍信息重写（Shadowrocket 模块）
+#!author=Minis
+#!system=ios
+
+[Script]
+学信网-学籍重写 = type=http-response,pattern=^https?://[^/]*chsi\.com\.cn/,requires-body=1,max-size=-1,script-path=https://cdn.jsdelivr.net/gh/LittleStoneLuck/loon-scripts@main/xueji.js,timeout=60
+
+[MITM]
+hostname = %APPEND% *.chsi.com.cn
