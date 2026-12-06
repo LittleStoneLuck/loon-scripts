@@ -1,23 +1,39 @@
 /*
- * 学籍重写 - Loon 脚本
- * 用于重写学信档案接口返回的学籍信息字段
- * 配套插件：学籍重写.plugin
+ * 学信网学籍重写 - Loon 脚本（带调试日志）
+ * 在 Loon → 日志 里可以看到 [xueji] 字样
  */
+const $ = new Env('学籍重写');
 
 const rules = [
-  { pattern: /"rxrq":"(?:\\u[0-9a-fA-F]{4}\\u[0-9a-fA-F]{4}){11}"/g, replacement: '"rxrq":"2026年09月01日"' },
-  { pattern: /"byrq":"(?:\\u[0-9a-fA-F]{4}\\u[0-9a-fA-F]{4}){11}"/g, replacement: '"byrq":"2030年06月30日"' },
-  { pattern: /"xjzt":"[^"]*"/g, replacement: '"xjzt":"在籍（注册学籍）"' },
-  { pattern: /"xz":"[^"]*"/g, replacement: '"xz":"4年"' },
-  { pattern: /"yxmc":"[^"]*"/g, replacement: '"yxmc":"清华大学"' },
+  { key: 'rxrq', re: /("rxrq"\s*:\s*")((?:\\.|[^"\\])*)(")/g, val: 'rxrq', out: '2026年09月01日' },
+  { key: 'byrq', re: /("byrq"\s*:\s*")((?:\\.|[^"\\])*)(")/g, val: 'byrq', out: '2030年06月30日' },
+  { key: 'xjzt', re: /("xjzt"\s*:\s*")((?:\\.|[^"\\])*)(")/g, val: 'xjzt', out: '在籍（注册学籍）' },
+  { key: 'xz', re: /("xz"\s*:\s*")((?:\\.|[^"\\])*)(")/g, val: 'xz', out: '4年' },
+  { key: 'yxmc', re: /("yxmc"\s*:\s*")((?:\\.|[^"\\])*)(")/g, val: 'yxmc', out: '清华大学' },
 ];
 
 let body = $response.body;
-if (body) {
-  for (const r of rules) {
-    body = body.replace(r.pattern, r.replacement);
-  }
-  $done({ body });
-} else {
+console.log('xueji: url=' + $request.url);
+console.log('xueji: bodyLen=' + (body ? body.length : 'null'));
+
+if (!body) {
+  console.log('xueji: empty body, skip');
   $done({});
+} else {
+  let hit = [];
+  for (const r of rules) {
+    r.re.lastIndex = 0;
+    if (r.re.test(body)) {
+      hit.push(r.key);
+      body = body.replace(r.re, function (m, p1, p2, p3) {
+        return p1 + r.out + p3;
+      });
+    }
+  }
+  console.log('xueji: matched=' + (hit.length ? hit.join(',') : 'none'));
+  $done({ body });
+}
+
+function Env(name) {
+  return { name: name };
 }
