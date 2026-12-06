@@ -15,6 +15,7 @@ const rules = [
 let body = $response.body;
 console.log('xueji: url=' + $request.url);
 console.log('xueji: bodyLen=' + (body ? body.length : 'null'));
+console.log('xueji: head=' + (body ? body.substring(0, 200).replace(/\s+/g,' ') : ''));
 
 if (!body) {
   console.log('xueji: empty body, skip');
@@ -26,6 +27,7 @@ if (!body) {
     if (r.re.test(body)) {
       hit.push(r.key);
       body = body.replace(r.re, function (m, p1, p2, p3) {
+        console.log('xueji: ' + r.key + ' old=' + p2.substring(0,40));
         return p1 + r.out + p3;
       });
     }
