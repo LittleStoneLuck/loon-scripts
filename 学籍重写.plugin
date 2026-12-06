@@ -1,9 +1,11 @@
 #!name=学籍重写
-#!desc=学信网学籍信息重写
+#!desc=学信网学籍信息重写（正文打印调试版，确认生效后可换正式版）
 #!system=ios
 
 [Script]
-学信网-学籍重写 = type=http-response,pattern=^https?://[^/]*chsi\.com\.cn/,requires-body=1,max-size=-1,binary-body-mode=0,script-path=https://cdn.jsdelivr.net/gh/LittleStoneLuck/loon-scripts@main/xueji.js,timeout=60,debug=1
+学信网-学籍重写-调试 = type=http-response,pattern=^https?://[^/]*chsi\.com\.cn/,requires-body=1,max-size=-1,binary-body-mode=0,script-path=https://cdn.jsdelivr.net/gh/LittleStoneLuck/loon-scripts@main/xueji-debug.js,timeout=60,debug=1
+
+学信网-学籍重写 = type=http-response,pattern=^https?://[^/]*chsi\.com\.cn/,requires-body=1,max-size=-1,binary-body-mode=0,script-path=https://cdn.jsdelivr.net/gh/LittleStoneLuck/loon-scripts@main/xueji.js,timeout=60
 
 [MITM]
 hostname = %APPEND% *.chsi.com.cn
