@@ -50,7 +50,7 @@ if (!body) {
   };
   for (const label in LABEL) {
     const k = LABEL[label];
-    const re = new RegExp('(<td[^>]*>\\s*' + label + '\\s*</td>\\s*<td[^>]*>)([^<]*)(</td>)', 'g');
+    const re = new RegExp('(<td[^>]*>\\s*' + label + '\\s*[:：]?\\s*</td>\\s*<td[^>]*>)([^<]*)(</td>)', 'g');
     if (re.test(body)) {
       hit.push('td:' + label);
       body = body.replace(re, function (m, p1, p2, p3) { return p1 + NEW[k] + p3; });
